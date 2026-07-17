@@ -32,11 +32,10 @@ body {
   background: var(--bg);
 }
 
-h1 {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  color: var(--text-h);
+#logo {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
   margin: 0 0 8px;
 }
 

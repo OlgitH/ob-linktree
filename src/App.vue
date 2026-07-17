@@ -26,7 +26,7 @@ const links2 = [
 
 <template>
   <div id="center">
-    <h1>Oliver Berman</h1>
+    <img id="logo" src="/logo-white.png" alt="Oliver Berman" />
     <p id="blurb">Web developer based in Bath and Bristol</p>
     <ul id="links">
       <li v-for="link in links" :key="link.url">
