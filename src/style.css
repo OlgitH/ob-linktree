@@ -1,7 +1,32 @@
 :root {
+  --text: #4b5e61;
+  --text-h: #0a2427;
+  --bg: rgb(255, 234, 227);
+  --border: rgba(0, 0, 0, 0.08);
+  --accent: #00ced1;
+  --accent-hover: #00b3b6;
+  --accent-bg: rgba(0, 206, 209, 0.1);
+  --accent-border: rgba(0, 206, 209, 0.45);
+  --shadow:
+    rgba(0, 0, 0, 0.12) 0 10px 15px -3px, rgba(0, 0, 0, 0.08) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
   --text: #9ca3af;
   --text-h: #f5f7f6;
-  --bg: rgba(1, 47, 67, 0.14);
+  --bg: #071c22;
   --border: rgba(255, 255, 255, 0.1);
   --accent: #00ced1;
   --accent-hover: #2be0e3;
@@ -10,17 +35,7 @@
   --shadow:
     rgba(0, 0, 0, 0.45) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
   color-scheme: dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -30,6 +45,7 @@
 body {
   margin: 0;
   background: var(--bg);
+  transition: background 0.2s;
 }
 
 #logo {
@@ -52,7 +68,41 @@ body {
   flex-direction: column;
 }
 
+#theme-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+#theme-toggle:hover {
+  background: var(--accent-bg);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
 #center {
+  position: relative;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
